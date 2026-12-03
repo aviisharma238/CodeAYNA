@@ -2,9 +2,16 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Github, Linkedin, Mail, Send } from "lucide-react";
+import { Github, Globe, Mail, Send } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { useToast } from "./Providers";
+import {
+  AUTHOR_GITHUB_HANDLE,
+  AUTHOR_GITHUB_URL,
+  AUTHOR_NAME,
+  AUTHOR_PORTFOLIO_URL,
+  REPO_URL,
+} from "../lib/site";
 
 export default function Footer() {
   const { toast } = useToast();
@@ -57,22 +64,22 @@ export default function Footer() {
 
           <div className="flex items-center gap-3 pt-1">
             <a
-              href="https://github.com/aviisharma238/CodeAYNA"
+              href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="CodeAYNA on GitHub"
+              aria-label="CodeAYNA GitHub Repository"
               className="w-9 h-9 rounded-lg border border-border-dark bg-surface-card flex items-center justify-center text-ink-muted hover:text-surface-cream hover:border-brand-crimson transition"
             >
               <Github className="w-4 h-4" />
             </a>
             <a
-              href="https://www.linkedin.com"
+              href={AUTHOR_PORTFOLIO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
+              aria-label="Ayush Sharma Portfolio"
               className="w-9 h-9 rounded-lg border border-border-dark bg-surface-card flex items-center justify-center text-ink-muted hover:text-surface-cream hover:border-brand-crimson transition"
             >
-              <Linkedin className="w-4 h-4" />
+              <Globe className="w-4 h-4" />
             </a>
             <Link
               href="/contact"
@@ -163,7 +170,27 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-border-dark flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
         <p>&copy; {new Date().getFullYear()} CodeAYNA. All rights reserved.</p>
-        <p className="font-mono">Crimson &amp; Cream Editorial Studio</p>
+        <p className="font-mono">
+          Developed by{" "}
+          <a
+            href={AUTHOR_PORTFOLIO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-surface-cream hover:text-brand-crimson-bright underline underline-offset-4 transition"
+          >
+            {AUTHOR_NAME}
+          </a>{" "}
+          (
+          <a
+            href={AUTHOR_GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-surface-cream transition"
+          >
+            @{AUTHOR_GITHUB_HANDLE}
+          </a>
+          )
+        </p>
       </div>
     </footer>
   );

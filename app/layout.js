@@ -10,7 +10,11 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Providers from "./_component/Providers";
 import {
+  AUTHOR_GITHUB_URL,
+  AUTHOR_NAME,
+  AUTHOR_PORTFOLIO_URL,
   GOOGLE_SITE_VERIFICATION,
+  REPO_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -52,8 +56,8 @@ export const metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  authors: [{ name: "Team CodeAYNA", url: SITE_URL }],
-  creator: SITE_NAME,
+  authors: [{ name: AUTHOR_NAME, url: AUTHOR_PORTFOLIO_URL }],
+  creator: AUTHOR_NAME,
   publisher: SITE_NAME,
   category: "Developer Tools",
   keywords: [
@@ -102,19 +106,27 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  ...(GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
-    : {}),
+  verification: {
+    google: GOOGLE_SITE_VERIFICATION,
+  },
 };
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Person",
+      "@id": `${AUTHOR_PORTFOLIO_URL}/#person`,
+      name: AUTHOR_NAME,
+      url: AUTHOR_PORTFOLIO_URL,
+      sameAs: [AUTHOR_GITHUB_URL],
+    },
+    {
       "@type": "WebSite",
       name: SITE_NAME,
       url: SITE_URL,
       description: SITE_DESCRIPTION,
+      author: { "@id": `${AUTHOR_PORTFOLIO_URL}/#person` },
       potentialAction: {
         "@type": "SearchAction",
         target: `${SITE_URL}/converter?from={search_term_string}`,
@@ -127,7 +139,9 @@ const structuredData = {
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Web",
       url: SITE_URL,
+      codeRepository: REPO_URL,
       description: SITE_DESCRIPTION,
+      author: { "@id": `${AUTHOR_PORTFOLIO_URL}/#person` },
       offers: {
         "@type": "Offer",
         price: "0",
