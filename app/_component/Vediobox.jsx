@@ -1,122 +1,159 @@
 "use client";
-import React from "react";
-import { FaInfinity, FaTrophy, FaTools, FaShieldAlt } from "react-icons/fa";
+
+import React, { useEffect, useRef, useState } from "react";
+import { Infinity as InfinityIcon, Award, Wrench, ShieldCheck, Play } from "lucide-react";
+
+const PILLARS = [
+  {
+    icon: InfinityIcon,
+    title: "Unlimited Pro Throughput",
+    description:
+      "Translate snippets or entire modules with streamed token delivery and zero artificial pauses.",
+  },
+  {
+    icon: Award,
+    title: "Idiomatic, Production Code",
+    description:
+      "Preserves type safety, error handling, and language-native conventions instead of literal line swaps.",
+  },
+  {
+    icon: Wrench,
+    title: "Zero Local Setup",
+    description:
+      "Upload files, edit in our custom Monaco studio, inspect side-by-side diffs, and export in one click.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Private by Default",
+    description:
+      "Conversions stay ephemeral unless you explicitly save a snippet to your personal Firebase dashboard.",
+  },
+];
 
 export default function FeatureSection() {
+  const videoRef = useRef(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const node = videoRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setShouldLoadVideo(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="bg-black text-white px-4 md:px-6 py-10 text-center">
-      {/* Title Section */}
-      <div className="py-8">
-        <h4 className="text-3xl md:text-4xl font-bold">
-          <span className="text-white">Languages </span>
-          <span className="bg-gradient-to-l from-[#E626FF] to-[#ff0000] bg-clip-text text-transparent bg-[length:300%_300%] bg-[position:100%_0%] animate-gradient-x">
-            Supported
-          </span>
-        </h4>
-        <p className="text-sm md:text-base text-gray-300 mt-2">
-          Convert code across 50+ programming languages like C++, Golang, Python & more.
-        </p>
-      </div>
-
-      {/* Video Section */}
-      <div className="max-w-[1000px] w-full h-[55vw] md:h-[530px] mx-auto rounded-lg overflow-hidden shadow-[0_0_200px_10px_rgba(255,0,125,1)]">
-        <video
-          src="/video.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover pointer-events-none select-none"
-        >
-          <source src="/video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-      </div>
-
-
-
-
-
-
-
-      <div className="max-w-6xl mx-auto py-20 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Why use{" "}
-                <span className="bg-gradient-to-l to-[#ff0000] from-[#E626FF] bg-clip-text text-transparent">
-                  Code Convert
-                </span>
-              </h2>
-              <p className="text-gray-300 mb-16 max-w-2xl mx-auto">
-                With automated code conversion, you don't have to spend hours manually
-                rewriting code in a different language.
+    <>
+      {/* Editorial Warm Cream Showcase Band (#FCF0D6 + #B40023) */}
+      <section className="bg-surface-cream text-ink-dark cream-grid-bg py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-border-cream">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-brand-crimson font-semibold mb-2">
+                In Motion
               </p>
-      
-              <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-                {/* Left Features */}
-                <div className="flex flex-col gap-16 text-left items-start">
-                  <div className="flex items-start gap-4 max-w-xs">
-                    <FaInfinity className="text-cyan-400 text-6xl " />
-                    <div>
-                      <h3 className="font-semibold text-lg mb-1">Unlimited Use</h3>
-                      <p className="text-gray-400 text-sm">
-                        All our paid plans come with unlimited usage. Convert as much
-                        code as you want using our web tool.
-                      </p>
-                    </div>
-                  </div>
-      
-                  <div className="flex items-start gap-4 max-w-xs">
-                    <FaTrophy className="text-cyan-400 text-6xl " />
-                    <div>
-                      <h3 className="font-semibold text-lg mb-1">High Quality Code</h3>
-                      <p className="text-gray-400 text-sm">
-                        We use advanced AI models to ensure your code is converted
-                        with the highest accuracy and quality.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-      
-                {/* Center Image */}
-                <div className="mx-auto md:mx-0 transform rotate-[-15deg] w-[250px] md:w-[300px] lg:w-[350px] shadow-2xl rounded-lg overflow-hidden">
-                  <img
-                    src="/phone.png"
-                    alt="Code Convert Mockup"
-                    width={350}
-                    height={350}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-      
-                {/* Right Features */}
-                <div className="flex flex-col gap-16 text-left items-start">
-                  <div className="flex items-start gap-4 max-w-xs">
-                    <FaTools className="text-cyan-400 text-6xl " />
-                    <div>
-                      <h3 className="font-semibold text-lg mb-1">No Setup Required</h3>
-                      <p className="text-gray-400 text-sm">
-                        No need to download or install any software. Just paste your
-                        code and click a button to convert it.
-                      </p>
-                    </div>
-                  </div>
-      
-                  <div className="flex items-start gap-4 max-w-xs">
-                    <FaShieldAlt className="text-cyan-400 text-6xl " />
-                    <div>
-                      <h3 className="font-semibold text-lg mb-1">
-                        Privacy and Security
-                      </h3>
-                      <p className="text-gray-400 text-sm">
-                        We take your privacy seriously. We never store or share your
-                        input or output code.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <h2 className="font-display text-4xl sm:text-5xl text-ink-dark leading-tight">
+                Built for speed,{" "}
+                <span className="italic text-brand-crimson">crafted</span> for
+                clarity.
+              </h2>
             </div>
+            <p className="text-sm sm:text-base text-ink-dark-muted max-w-md leading-relaxed">
+              Watch how CodeAYNA converts complex logic across Python, Rust,
+              Go, TypeScript, and SQL inside a distraction-free workspace.
+            </p>
+          </div>
 
-    </section>
+          <div
+            ref={videoRef}
+            className="relative rounded-2xl border-2 border-ink-dark/15 bg-surface-obsidian overflow-hidden shadow-[0_24px_70px_-20px_rgba(180,0,35,0.35)] aspect-video"
+          >
+            {shouldLoadVideo ? (
+              <video
+                src="/video.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover pointer-events-none select-none"
+              >
+                <source src="/video.mp4" type="video/mp4" />
+              </video>
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center text-surface-cream gap-3">
+                <span className="w-14 h-14 rounded-full bg-brand-crimson flex items-center justify-center">
+                  <Play className="w-6 h-6 fill-current ml-0.5" />
+                </span>
+                <p className="text-sm font-mono text-ink-muted">
+                  Loading CodeAYNA studio preview...
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Why CodeAYNA Bento Section */}
+      <section className="bg-surface-obsidian text-surface-cream py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-border-dark">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-brand-crimson-bright font-semibold mb-2">
+              Why CodeAYNA
+            </p>
+            <h2 className="font-display text-4xl sm:text-5xl text-surface-cream">
+              Skip manual rewrites.{" "}
+              <span className="italic text-brand-crimson-bright">
+                Ship faster.
+              </span>
+            </h2>
+            <p className="text-ink-muted mt-4 text-sm sm:text-base leading-relaxed">
+              Whether migrating legacy services or learning a new ecosystem,
+              CodeAYNA pairs low-latency inference with an intentional developer
+              interface.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {PILLARS.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="group rounded-2xl border border-border-dark bg-surface-card p-7 hover:border-brand-crimson/60 transition-colors"
+                >
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="w-11 h-11 rounded-xl bg-brand-crimson/15 border border-brand-crimson/35 flex items-center justify-center text-brand-crimson-bright group-hover:bg-brand-crimson group-hover:text-surface-cream transition-colors">
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <span className="font-mono text-xs text-ink-muted">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-surface-cream mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-ink-muted leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

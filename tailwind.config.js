@@ -1,3 +1,4 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx}",
@@ -11,43 +12,76 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        brand: {
+          crimson: "#B40023",
+          "crimson-deep": "#8F001B",
+          "crimson-bright": "#D4163B",
+        },
+        surface: {
+          cream: "#FCF0D6",
+          "cream-200": "#F2E1BE",
+          "cream-300": "#E5CEA0",
+          obsidian: "#120A0C",
+          card: "#1B1013",
+          elevated: "#241519",
+        },
+        ink: {
+          dark: "#1A0D10",
+          "dark-muted": "#5C4348",
+          light: "#FCF0D6",
+          muted: "#C4B193",
+        },
+        border: {
+          dark: "#351E24",
+          cream: "#E0CAA0",
+        },
+      },
+      fontFamily: {
+        display: ["var(--font-instrument-serif)", "Georgia", "serif"],
+        sans: ["var(--font-plus-jakarta)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+      },
       keyframes: {
-        typingLoop: {
-          '0%': { width: '0' },
-          '40%': { width: '100%' },
-          '60%': { width: '100%' },
-          '100%': { width: '0' },
-        },
-        blink: {
-          '0%, 100%': { borderColor: 'transparent' },
-          '50%': { borderColor: 'white' },
-        },
         float1: {
-          '0%, 100%': { transform: 'translate(0, 0)' },
-          '50%': { transform: 'translate(6px, -4px)' },
+          "0%, 100%": { transform: "translate3d(0, 0, 0)" },
+          "50%": { transform: "translate3d(6px, -6px, 0)" },
         },
         float2: {
-          '0%, 100%': { transform: 'translate(0, 0)' },
-          '50%': { transform: 'translate(-6px, 6px)' },
+          "0%, 100%": { transform: "translate3d(0, 0, 0)" },
+          "50%": { transform: "translate3d(-6px, 6px, 0)" },
         },
         float3: {
-          '0%, 100%': { transform: 'translate(0, 0)' },
-          '50%': { transform: 'translate(4px, 4px)' },
+          "0%, 100%": { transform: "translate3d(0, 0, 0)" },
+          "50%": { transform: "translate3d(5px, 5px, 0)" },
         },
         float4: {
-          '0%, 100%': { transform: 'translate(0, 0)' },
-          '50%': { transform: 'translate(-4px, -4px)' },
+          "0%, 100%": { transform: "translate3d(0, 0, 0)" },
+          "50%": { transform: "translate3d(-5px, -5px, 0)" },
+        },
+        marqueeLeft: {
+          "0%": { transform: "translate3d(0, 0, 0)" },
+          "100%": { transform: "translate3d(-50%, 0, 0)" },
+        },
+        marqueeRight: {
+          "0%": { transform: "translate3d(-50%, 0, 0)" },
+          "100%": { transform: "translate3d(0, 0, 0)" },
+        },
+        fadeInUp: {
+          from: { opacity: "0", transform: "translate3d(0, 14px, 0)" },
+          to: { opacity: "1", transform: "translate3d(0, 0, 0)" },
         },
       },
       animation: {
-        typingLoop: 'typingLoop 3s steps(10, end) infinite',
-        blink: 'blink 0.8s step-end infinite',
-        float1: 'float1 4s ease-in-out infinite',
-        float2: 'float2 5s ease-in-out infinite',
-        float3: 'float3 6s ease-in-out infinite',
-        float4: 'float4 3.5s ease-in-out infinite',
+        float1: "float1 5s ease-in-out infinite",
+        float2: "float2 6s ease-in-out infinite",
+        float3: "float3 7s ease-in-out infinite",
+        float4: "float4 4.5s ease-in-out infinite",
+        marqueeLeft: "marqueeLeft 38s linear infinite",
+        marqueeRight: "marqueeRight 42s linear infinite",
+        "fade-in": "fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
-
-    }
-  }
-}
+    },
+  },
+  plugins: [],
+};

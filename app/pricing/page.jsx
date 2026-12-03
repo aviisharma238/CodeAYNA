@@ -1,274 +1,370 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { FaCheckCircle } from 'react-icons/fa';
-import { BsChevronDown } from 'react-icons/bs';
-import dynamic from 'next/dynamic';
+import React, { useState } from "react";
+import Link from "next/link";
+import { Check, ChevronDown, Sparkles } from "lucide-react";
 
-const MotionDiv = dynamic(() => import('framer-motion').then(mod => mod.motion.div), { ssr: false });
-
-const plans = [
+const PLANS = [
   {
-    title: 'Free',
+    title: "Starter",
+    subtitle: "For exploration and quick syntax checks.",
     priceMonthly: 0,
     priceYearly: 0,
     features: [
-      '5 Conversions / day',
-      'Upto 4,000 characters in input code / conversion',
-      'Email Support',
+      "5 conversions per day",
+      "Up to 4,000 characters per request",
+      "50+ programming languages",
+      "Standard email support",
     ],
-    buttonText: 'Current Plan',
+    buttonText: "Start Free",
+    href: "/converter",
+    featured: false,
   },
   {
-    title: 'Pro',
+    title: "Pro Studio",
+    subtitle: "For daily engineering and multi-file refactors.",
     priceMonthly: 24,
     priceYearly: 10,
+    tag: "Most Popular",
     features: [
-      'Unlimited Conversions',
-      'Upto 25,000 characters in input code / conversion',
-      'Faster conversions with streamed responses',
-      'Code generation tool',
-      'Code explanation tool',
-      'Priority Email Support',
-      'Billed Yearly (save 50%)',
-      'Cancel Anytime',
-      '14-day Money Back Guarantee',
+      "Unlimited streaming conversions",
+      "Up to 25,000 characters per request",
+      "Llama 3.3 70B Precision tier",
+      "Explain, Optimize & Unit Test modes",
+      "Side-by-side Diff View & Vault history",
+      "14-day money-back guarantee",
     ],
-    buttonText: 'Get Started',
-    tag: 'Most popular',
+    buttonText: "Upgrade to Pro",
+    href: "/login",
+    featured: true,
   },
   {
-    title: 'Premium',
+    title: "Team",
+    subtitle: "For engineering squads migrating codebases.",
     priceMonthly: 48,
     priceYearly: 28,
     features: [
-      'Unlimited Conversions',
-      'Upto 100,000 characters in input code / conversion',
-      'Faster conversions with streamed responses',
-      'Code generation tool',
-      'Code explanation tool',
-      'Priority Email Support',
-      'Billed Yearly (save 50%)',
-      'Cancel Anytime',
-      '14-day Money Back Guarantee',
+      "Everything in Pro Studio",
+      "Up to 100,000 characters per request",
+      "Shared team snippet vault",
+      "Custom style & lint instructions",
+      "Priority engineering support",
+      "Cancel anytime",
     ],
-    buttonText: 'Get Started',
+    buttonText: "Contact Sales",
+    href: "/contact",
+    featured: false,
   },
 ];
 
-const reviews = [
+const REVIEWS = [
   {
-    name: 'Teffy Billion Dollars',
-    handle: '@teffy_101',
-    text: 'Just used CodeAYNA to flip my code from Python to JS and my Godddd! This is the best thing to happen to me this week. 🔥💻'
+    name: "Teffy O.",
+    handle: "@teffy_101",
+    text: "Flipped a data pipeline from Python to TypeScript in seconds. The types were actually clean.",
   },
   {
-    name: 'Fã',
-    handle: '@adorntresses',
-    text: 'CodeAYNA is the best code converter I have ever used. Yes, quote me. Period. 🧠✨'
+    name: "Rohan Mehta",
+    handle: "@rohan_builds",
+    text: "The diff view and streaming output make CodeAYNA feel like a real IDE plugin rather than a toy.",
   },
   {
-    name: '雨尘',
-    handle: '@MrRainClouds',
-    text: 'CodeAYNA converted my file in seconds. Output was so clean, I wanted to cry. 😭📂'
+    name: "Elena K.",
+    handle: "@elena_rust",
+    text: "Migrated our legacy Java utilities to Rust idioms without spending an entire weekend on boilerplate.",
   },
   {
-    name: 'Teresa',
-    handle: '@theRealTessz',
-    text: 'I tried CodeAYNA for fun but now I can’t stop. It converts before you even finish selecting the language. 🧙‍♂️🚀'
+    name: "Muna Byte",
+    handle: "@muna_dev",
+    text: "Custom instructions let me enforce async/await and Zod patterns on every conversion.",
   },
   {
-    name: 'Wine',
-    handle: '@fineWine',
-    text: 'I genuinely love @codeayna. A top-tier tool with flawless results. 👑🛠️'
+    name: "Sara Script",
+    handle: "@scriptingqueen",
+    text: "That Crimson & Cream studio theme is genuinely a joy to stare at during late-night refactors.",
   },
   {
-    name: 'THEE AWAZI',
-    handle: '@thee_awazi',
-    text: 'CodeAYNA!!! 🥹 So happy I can now convert from ANY language to ANY. It’s giving magical. 🧚‍♀️'
+    name: "Jem O.",
+    handle: "@jemwritescode",
+    text: "Converted our SQL analytics queries to PySpark cleanly on the first pass.",
   },
-  {
-    name: 'Muna Byte',
-    handle: '@muna_dev',
-    text: 'Switched from Java to Rust with CodeAYNA and didn’t break a sweat. Game changer fr. 🔄💥'
-  },
-  {
-    name: 'Ike Codes',
-    handle: '@ikethebuilder',
-    text: 'Honestly? CodeAYNA is faster than my thought process. Like I blinked and my code was ready. 🤯⚡'
-  },
-  {
-    name: 'Sara Script',
-    handle: '@scriptingqueen',
-    text: 'I stan @codeayna so hard. That UI? Those icons? That output? PERFECTION. 🖤💻'
-  },
-  {
-    name: 'Jem O.',
-    handle: '@jemwritescode',
-    text: 'I converted an entire C++ project to Python in like 3 seconds. Who even needs StackOverflow now? 😂🙌'
-  }
-
 ];
 
-const faqList = [
- {
-    question: "Can I try code convert for free?",
-    answer: "Yes, you can try a limited version for free with demo credits.",
+const FAQ_LIST = [
+  {
+    question: "Can I try CodeAYNA for free?",
+    answer:
+      "Yes. Starter gives you 5 free conversions per day across all 50+ languages with no credit card required.",
   },
   {
-    question: "What is a credit?",
-    answer: "A credit represents one unit of code conversion usage.",
+    question: "How fast are streamed conversions?",
+    answer:
+      "Tokens begin streaming directly into the output Monaco editor in under half a second using low-latency inference.",
   },
   {
-    question: "What is the maximum number of characters I can use in the input code?",
-    answer: "It varies by plan, but generally around 10,000 characters per request.",
+    question: "Do you store my source or converted code?",
+    answer:
+      "No. Conversions are processed ephemerally unless you sign in and explicitly click Save to Vault.",
   },
   {
-    question: "Will my available credits get reduced if I don't get a response?",
-    answer: "No, credits are only deducted for successful responses.",
-  },
-  {
-    question: "When are the conversions streamed?",
-    answer: "Conversions are processed in real-time during your request.",
-  },
-  {
-    question: "Are the conversions always accurate?",
-    answer: "We aim for high accuracy, but always review the output code.",
-  },
-  {
-    question: "Do you save the input or output code in your database?",
-    answer: "No, your code is not stored unless explicitly authorized.",
-  },
-  {
-    question: "Can I change my plan after I purchase a subscription?",
-    answer: "Yes, you can upgrade or downgrade your plan anytime.",
-  },
-  {
-    question: "How do I cancel my subscription?",
-    answer: "You can cancel from your account settings at any time.",
-  },
-  {
-    question: "What happens after I cancel my subscription?",
-    answer: "You’ll retain access until the end of the billing cycle.",
+    question: "Can I guide how the AI writes the converted code?",
+    answer:
+      "Yes. Open the Instructions bar in the Converter Studio to specify coding conventions, libraries, or strict typing rules.",
   },
   {
     question: "What is your refund policy?",
     answer:
-      "Refunds are available under specific conditions. Please review our policy page.",
+      "All paid plans include a 14-day money-back guarantee and can be canceled anytime from your account.",
   },
 ];
 
-const generateRandomStyle = () => {
-  const widths = ['w-60', 'w-64', 'w-72', 'w-80'];
-  const paddings = ['p-4', 'p-5', 'p-6'];
-  const radii = ['rounded-xl', 'rounded-2xl', 'rounded-lg'];
-  const heights = ['h-48', 'h-56', 'h-64'];
-
-  return `${widths[Math.random() * widths.length | 0]} ${paddings[Math.random() * paddings.length | 0]} ${radii[Math.random() * radii.length | 0]} ${heights[Math.random() * heights.length | 0]}`;
-};
-
-export default function PricingReviewFAQ() {
+export default function PricingPage() {
   const [isYearly, setIsYearly] = useState(true);
-  const [isClient, setIsClient] = useState(false);
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState(0);
 
-  const repeated = [...reviews, ...reviews];
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  const renderRow = (direction = 'left') => (
-    <MotionDiv
-      className="flex gap-6 w-max"
-      animate={{ x: direction === 'left' ? ['0%', '-50%'] : ['-50%', '0%'] }}
-      transition={{ repeat: Infinity, repeatType: 'loop', duration: 30, ease: 'linear' }}
-    >
-      {repeated.map((review, idx) => {
-        const style = generateRandomStyle();
-        return (
-          <div key={idx} className={`bg-white text-black shadow-lg flex-shrink-0 ${style}`}>
-            <div className="font-bold">{review.name}</div>
-            <div className="text-sm text-gray-500 mb-2">{review.handle}</div>
-            <p className="text-sm">{review.text}</p>
-          </div>
-        );
-      })}
-    </MotionDiv>
-  );
+  const repeatedReviews = [...REVIEWS, ...REVIEWS];
 
   return (
-    <div className="bg-black text-white py-16 space-y-24">
+    <div className="bg-surface-obsidian text-surface-cream">
+      {/* Pricing Hero & Cards */}
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-border-dark editorial-grid-bg">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-brand-crimson-bright font-semibold mb-2">
+              Simple Plans
+            </p>
+            <h1 className="font-display text-5xl sm:text-6xl text-surface-cream">
+              Transparent pricing for{" "}
+              <span className="italic text-brand-crimson-bright">every</span>{" "}
+              codebase.
+            </h1>
+            <p className="mt-4 text-sm sm:text-base text-ink-muted">
+              14-day money-back guarantee on all paid plans. Switch or cancel
+              anytime.
+            </p>
 
-      {/* Pricing Section */}
-      <section className="text-center">
-        <h2 className="text-4xl font-bold text-[#ff0080] mb-4">Pricing</h2>
-        <p className="text-gray-300 mb-2">Use the full power of our tools after signing in. <span className="underline">Login</span> to start using the advanced features.</p>
-        <div className="bg-yellow-400 text-black inline-block px-3 py-1 rounded-md font-medium mb-6">4-day money back guarantee, cancel anytime</div>
-        <div className="flex justify-center items-center gap-3 mb-6">
-          <span className={isYearly ? 'text-gray-400' : 'text-white font-semibold'}>Billed Monthly</span>
-          <button onClick={() => setIsYearly(!isYearly)} className={`w-12 h-6 rounded-full flex items-center px-1 transition-colors duration-300 ${isYearly ? 'bg-green-400' : 'bg-gray-400'}`}>
-            <div className={`w-4 h-4 bg-white rounded-full shadow-md transform transition-transform duration-300 ${isYearly ? 'translate-x-6' : 'translate-x-0'}`} />
-          </button>
-          <span className={isYearly ? 'text-white font-semibold' : 'text-gray-400'}>Billed Yearly</span>
-          <span className={`text-xs px-2 py-1 rounded-full transition-all duration-300 ${isYearly ? 'bg-yellow-300 text-black shadow-lg ring-2 ring-yellow-400 font-semibold' : 'bg-gray-500 text-gray-300 opacity-50'}`}>7 Month Off 🎁</span>
-        </div>
-        <div className="flex justify-center gap-8 flex-wrap">
-          {plans.map((plan, i) => (
-            <div key={i} className="bg-gray-100 text-black w-80 rounded-xl p-6 shadow-lg relative flex flex-col justify-between" style={{ minHeight: '540px' }}>
-              {plan.tag && <span className="absolute top-2 right-2 bg-blue-500 text-white text-xs px-2 py-1 rounded-full">{plan.tag}</span>}
-              <div>
-                <h3 className="text-xl font-semibold mb-1">{plan.title}</h3>
-                <div className="text-3xl font-bold">${isYearly ? plan.priceYearly : plan.priceMonthly}<span className="text-base font-normal">/month</span></div>
-                <ul className="text-left mt-4 space-y-3">
-                  {plan.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <FaCheckCircle className="text-green-600 mt-1" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button className="mt-auto bg-black text-white px-4 py-2 rounded shadow hover:bg-gray-800 transition">{plan.buttonText}</button>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Reviews Section */}
-      <section>
-        <h2 className="text-center text-4xl font-bold text-[#ff0080] mb-10">Happy Users</h2>
-        <div className="space-y-10 overflow-hidden">
-          {isClient && (
-            <>
-              <div className="overflow-x-hidden">{renderRow('left')}</div>
-              <div className="overflow-x-hidden">{renderRow('right')}</div>
-            </>
-          )}
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section>
-        <h2 className="text-center text-4xl font-bold text-[#ff0080] mb-10">Frequently Asked Questions</h2>
-        <div className="max-w-3xl mx-auto space-y-4">
-          {faqList.map((faq, idx) => (
-            <div key={idx} className="bg-gray-800 rounded-lg p-4">
+            {/* Billing Toggle */}
+            <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-border-dark bg-surface-card px-4 py-2">
               <button
-                className="flex justify-between items-center w-full text-white font-medium"
-                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
+                type="button"
+                onClick={() => setIsYearly(false)}
+                className={`text-xs font-semibold transition ${
+                  !isYearly ? "text-surface-cream" : "text-ink-muted"
+                }`}
               >
-                <span>{faq.question}</span>
-                <BsChevronDown
-                  className={`transition-transform duration-300 ${openIndex === idx ? 'rotate-180' : ''}`}
-                  color="white"
+                Monthly
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsYearly((v) => !v)}
+                aria-label="Toggle yearly billing"
+                className={`w-11 h-6 rounded-full flex items-center px-1 transition-colors ${
+                  isYearly ? "bg-brand-crimson" : "bg-surface-elevated"
+                }`}
+              >
+                <span
+                  className={`w-4 h-4 rounded-full bg-surface-cream transition-transform ${
+                    isYearly ? "translate-x-5" : "translate-x-0"
+                  }`}
                 />
               </button>
-              {openIndex === idx && (
-                <p className="text-gray-200 mt-2">{faq.answer}</p>
-              )}
+              <button
+                type="button"
+                onClick={() => setIsYearly(true)}
+                className={`text-xs font-semibold transition ${
+                  isYearly ? "text-surface-cream" : "text-ink-muted"
+                }`}
+              >
+                Yearly
+              </button>
+              <span className="rounded-full bg-surface-cream text-ink-dark px-2.5 py-0.5 text-[11px] font-bold">
+                Save 58%
+              </span>
             </div>
-          ))}
+          </div>
+
+          {/* Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            {PLANS.map((plan) => {
+              const price = isYearly ? plan.priceYearly : plan.priceMonthly;
+              return (
+                <div
+                  key={plan.title}
+                  className={`rounded-3xl p-8 flex flex-col justify-between transition ${
+                    plan.featured
+                      ? "bg-surface-cream text-ink-dark border-2 border-brand-crimson shadow-[0_24px_60px_-20px_rgba(180,0,35,0.45)]"
+                      : "bg-surface-card text-surface-cream border border-border-dark"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <h2 className="font-display text-3xl">{plan.title}</h2>
+                      {plan.tag && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-crimson px-3 py-1 text-[11px] font-semibold text-surface-cream">
+                          <Sparkles className="w-3 h-3" />
+                          {plan.tag}
+                        </span>
+                      )}
+                    </div>
+                    <p
+                      className={`text-sm mb-6 ${
+                        plan.featured ? "text-ink-dark-muted" : "text-ink-muted"
+                      }`}
+                    >
+                      {plan.subtitle}
+                    </p>
+
+                    <div className="flex items-baseline gap-1 mb-6 pb-6 border-b border-current/10">
+                      <span className="font-display text-5xl tabular-nums">
+                        ${price}
+                      </span>
+                      <span
+                        className={`text-sm ${
+                          plan.featured
+                            ? "text-ink-dark-muted"
+                            : "text-ink-muted"
+                        }`}
+                      >
+                        / month
+                      </span>
+                    </div>
+
+                    <ul className="space-y-3 text-sm mb-8">
+                      {plan.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5">
+                          <Check
+                            className={`w-4 h-4 shrink-0 mt-0.5 ${
+                              plan.featured
+                                ? "text-brand-crimson"
+                                : "text-brand-crimson-bright"
+                            }`}
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    href={plan.href}
+                    className={`w-full text-center rounded-full py-3.5 text-sm font-semibold transition ${
+                      plan.featured
+                        ? "bg-brand-crimson text-surface-cream hover:bg-brand-crimson-deep"
+                        : "border border-border-dark bg-surface-obsidian text-surface-cream hover:border-brand-crimson"
+                    }`}
+                  >
+                    {plan.buttonText}
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CSS-Only Marquee Reviews */}
+      <section className="py-20 overflow-hidden bg-surface-cream text-ink-dark border-b border-border-cream">
+        <div className="max-w-6xl mx-auto px-4 mb-10 text-center">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-brand-crimson font-semibold mb-2">
+            Community
+          </p>
+          <h2 className="font-display text-4xl sm:text-5xl">
+            Trusted by{" "}
+            <span className="italic text-brand-crimson">builders</span>{" "}
+            worldwide.
+          </h2>
+        </div>
+
+        <div className="space-y-5">
+          <div className="overflow-hidden pause-on-hover">
+            <div className="flex gap-5 w-max animate-marqueeLeft">
+              {repeatedReviews.map((review, idx) => (
+                <div
+                  key={`r1-${idx}`}
+                  className="w-80 shrink-0 rounded-2xl border border-ink-dark/15 bg-surface-cream-200/70 p-5"
+                >
+                  <p className="text-sm leading-relaxed text-ink-dark mb-4">
+                    &ldquo;{review.text}&rdquo;
+                  </p>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-ink-dark">
+                      {review.name}
+                    </span>
+                    <span className="font-mono text-brand-crimson">
+                      {review.handle}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="overflow-hidden pause-on-hover">
+            <div className="flex gap-5 w-max animate-marqueeRight">
+              {repeatedReviews.map((review, idx) => (
+                <div
+                  key={`r2-${idx}`}
+                  className="w-80 shrink-0 rounded-2xl border border-ink-dark/15 bg-surface-obsidian text-surface-cream p-5"
+                >
+                  <p className="text-sm leading-relaxed text-surface-cream/90 mb-4">
+                    &ldquo;{review.text}&rdquo;
+                  </p>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-surface-cream">
+                      {review.name}
+                    </span>
+                    <span className="font-mono text-brand-crimson-bright">
+                      {review.handle}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Accordion */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-10">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-brand-crimson-bright font-semibold mb-2">
+              Questions
+            </p>
+            <h2 className="font-display text-4xl sm:text-5xl text-surface-cream">
+              Frequently asked.
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {FAQ_LIST.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div
+                  key={faq.question}
+                  className="rounded-2xl border border-border-dark bg-surface-card overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left text-sm sm:text-base font-semibold text-surface-cream hover:bg-surface-elevated transition"
+                  >
+                    <span>{faq.question}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-brand-crimson-bright shrink-0 transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-6 pb-5 text-sm text-ink-muted leading-relaxed">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>

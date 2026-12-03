@@ -1,65 +1,169 @@
 "use client";
-import React from "react";
-import { Instagram, Linkedin, Github, Facebook, Send } from "lucide-react";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { Github, Linkedin, Mail, Send } from "lucide-react";
+import BrandLogo from "./BrandLogo";
+import { useToast } from "./Providers";
 
 export default function Footer() {
+  const { toast } = useToast();
+  const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubscribe = async (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "newsletter",
+          email: email.trim(),
+        }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      setEmail("");
+      toast({
+        title: "Subscribed to CodeAYNA Dispatch",
+        description: "You will receive release notes and new language drops.",
+        type: "success",
+      });
+    } catch {
+      toast({
+        title: "Subscription failed",
+        description: "Please check your email address and try again.",
+        type: "error",
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <footer className="bg-black text-white px-6 md:px-14 py-14">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
-        
-        {/* Logo & Description */}
-        <div className="space-y-4">
-          <a href="/" className="text-2xl text-[#ff0080] font-extrabold">CodeAYNA</a>
-          <p className="text-sm text-gray-300 leading-relaxed">
-            Effortlessly Convert, Generate, and Understand Code.
-            <br />
-            Powered by AI.
+    <footer className="bg-surface-obsidian text-surface-cream border-t border-border-dark px-4 sm:px-6 lg:px-8 py-14">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        {/* Brand */}
+        <div className="lg:col-span-2 space-y-4">
+          <Link href="/" className="inline-block">
+            <BrandLogo size="md" />
+          </Link>
+          <p className="text-sm text-ink-muted leading-relaxed max-w-sm">
+            Effortlessly convert, refactor, and understand code across fifty-plus
+            languages with real-time AI precision.
           </p>
 
-          <div className="mt-4">
-            <p className="text-sm font-semibold mb-2">Follow us</p>
-            <div className="flex gap-4 text-white text-xl">
-              <a href="#" target="_blank" rel="noopener noreferrer"><Instagram /></a>
-              <a href="#" target="_blank" rel="noopener noreferrer"><Linkedin /></a>
-              <a href="#" target="_blank" rel="noopener noreferrer"><Github /></a>
-              <a href="#" target="_blank" rel="noopener noreferrer"><Facebook /></a>
-            </div>
+          <div className="flex items-center gap-3 pt-1">
+            <a
+              href="https://github.com/aviisharma238/CodeAYNA"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="CodeAYNA on GitHub"
+              className="w-9 h-9 rounded-lg border border-border-dark bg-surface-card flex items-center justify-center text-ink-muted hover:text-surface-cream hover:border-brand-crimson transition"
+            >
+              <Github className="w-4 h-4" />
+            </a>
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="w-9 h-9 rounded-lg border border-border-dark bg-surface-card flex items-center justify-center text-ink-muted hover:text-surface-cream hover:border-brand-crimson transition"
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
+            <Link
+              href="/contact"
+              aria-label="Contact CodeAYNA"
+              className="w-9 h-9 rounded-lg border border-border-dark bg-surface-card flex items-center justify-center text-ink-muted hover:text-surface-cream hover:border-brand-crimson transition"
+            >
+              <Mail className="w-4 h-4" />
+            </Link>
           </div>
         </div>
 
-        {/* Essentials Links */}
+        {/* Navigation */}
         <div>
-          <h4 className="font-semibold text-[#ff0080] mb-3">Essentials</h4>
-          <ul className="space-y-2 text-sm text-gray-300">
-            <li><a href="/">Home</a></li>
-            <li><a href="/converter">Converter</a></li>
-            <li><a href="/pricing">Pricing</a></li>
-            <li><a href="/contact">Contact</a></li>
-            <li><a href="/login">Login</a></li>
+          <h4 className="font-mono text-xs uppercase tracking-[0.18em] text-brand-crimson-bright font-semibold mb-4">
+            Platform
+          </h4>
+          <ul className="space-y-2.5 text-sm text-ink-muted">
+            <li>
+              <Link href="/" className="hover:text-surface-cream transition">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/converter"
+                className="hover:text-surface-cream transition"
+              >
+                Converter Studio
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/pricing"
+                className="hover:text-surface-cream transition"
+              >
+                Pricing
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/dashboard"
+                className="hover:text-surface-cream transition"
+              >
+                Dashboard
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact"
+                className="hover:text-surface-cream transition"
+              >
+                Contact
+              </Link>
+            </li>
           </ul>
         </div>
 
         {/* Newsletter */}
         <div>
-          <h4 className="font-semibold text-[#ff0080] mb-3">Join Our Newsletter</h4>
-          <p className="text-sm text-gray-300 mb-4">
-            Get the latest in AI-driven code conversion, fresh features, and
-            smart dev solutions delivered directly to your inbox.
+          <h4 className="font-mono text-xs uppercase tracking-[0.18em] text-brand-crimson-bright font-semibold mb-4">
+            Dispatch
+          </h4>
+          <p className="text-sm text-ink-muted mb-4 leading-relaxed">
+            New model upgrades, language additions, and developer notes.
           </p>
-
-          <div className="flex w-full max-w-md">
+          <form onSubmit={handleSubscribe} className="flex w-full">
             <input
-              id="email"
+              id="newsletter-email"
               name="email"
               type="email"
-              placeholder="Enter your email"
-              className="px-4 py-2 w-full text-black rounded-l-md outline-none"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@domain.com"
+              className="px-3.5 py-2.5 w-full rounded-l-xl border border-r-0 border-border-dark bg-surface-card text-sm text-surface-cream placeholder:text-ink-muted focus:outline-none focus:border-brand-crimson"
             />
-            <button className="bg-[#ff0080] hover:bg-[#ff0070] text-white px-4 rounded-r-md">
-              <Send size={18} className="rotate-[45deg]" />
+            <button
+              type="submit"
+              disabled={submitting}
+              aria-label="Subscribe to newsletter"
+              className="bg-brand-crimson hover:bg-brand-crimson-deep disabled:opacity-60 text-surface-cream px-4 rounded-r-xl transition flex items-center justify-center"
+            >
+              <Send className="w-4 h-4" />
             </button>
-          </div>
+          </form>
         </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-border-dark flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
+        <p>&copy; {new Date().getFullYear()} CodeAYNA. All rights reserved.</p>
+        <p className="font-mono">Crimson &amp; Cream Editorial Studio</p>
       </div>
     </footer>
   );
